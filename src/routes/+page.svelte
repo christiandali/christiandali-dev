@@ -3,6 +3,16 @@
 
   const projects = [
     {
+      name: 'Thai House',
+      tag: 'Live',
+      tagType: 'green',
+      label: 'Dali Labs',
+      desc: "A ground-up website for a family Thai restaurant on Ming Ave. They had lost their old domain, so I registered a new one in their name and built a site that brings their dining room's warmth online.",
+      meta: 'First client · Web design & hosting · 2026',
+      siteUrl: 'https://thaihousebakersfield.com',
+      featured: true
+    },
+    {
       name: 'Local Bakery Rewards App',
       tag: 'In Development',
       tagType: 'amber',
@@ -221,8 +231,11 @@
           <h3 class="project-name">{project.name}</h3>
           <p class="project-desc">{project.desc}</p>
           <p class="project-meta">{project.meta}</p>
-          {#if project.demoUrl || project.capstoneUrl}
+          {#if project.siteUrl || project.demoUrl || project.capstoneUrl}
             <div class="project-links">
+              {#if project.siteUrl}
+                <a href={project.siteUrl} target="_blank" rel="noopener" class="project-link">Visit Site →</a>
+              {/if}
               {#if project.demoUrl}
                 <a href={project.demoUrl} target="_blank" class="project-link">Watch Demo →</a>
               {/if}
